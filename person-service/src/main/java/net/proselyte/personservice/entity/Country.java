@@ -30,12 +30,12 @@ public class Country {
     private Boolean active;
 
     @NotNull
-    @ColumnDefault("true")
+    @ColumnDefault("now() AT TIME ZONE 'utc'::text")
     @Column(name = "created", nullable = false)
     private Instant created;
 
     @NotNull
-    @ColumnDefault("true")
+    @ColumnDefault("now() AT TIME ZONE 'utc'::text")
     @Column(name = "updated", nullable = false)
     private Instant updated;
 

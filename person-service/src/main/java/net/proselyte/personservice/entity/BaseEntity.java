@@ -25,12 +25,12 @@ public class BaseEntity {
     private Boolean active;
 
     @NotNull
-    @ColumnDefault("(now) AT TIME ZONE 'utc'::text")
+    @ColumnDefault("now() AT TIME ZONE 'utc'::text")
     @Column(name = "created", nullable = false)
     private Instant created;
 
     @NotNull
-    @ColumnDefault("(now) AT TIME ZONE 'utc'::text")
+    @ColumnDefault("now() AT TIME ZONE 'utc'::text")
     @Column(name = "updated", nullable = false)
     private Instant updated;
 
