@@ -3,6 +3,7 @@ package net.proselyte.api.service;
 import io.opentelemetry.instrumentation.annotations.WithSpan;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import net.proselyte.api.exception.ApiException;
 import net.proselyte.api.mapper.PersonMapper;
 import net.proselyte.individual.dto.IndividualWriteDto;
 import net.proselyte.individual.dto.IndividualWriteResponseDto;
@@ -26,6 +27,7 @@ public class PersonService {
     public Mono<IndividualWriteResponseDto> register(IndividualWriteDto request) {
         return Mono.fromCallable(() -> personApiClient.registration(personMapper.from(request)))
                 .mapNotNull(HttpEntity::getBody)
+                .switchIfEmpty(Mono.error(new ApiException("Person service returned empty registration response body")))
                 .map(personMapper::from)
                 .subscribeOn(Schedulers.boundedElastic())
                 .doOnNext(t -> log.info("Person registered id = [{}]", t.getId()));
